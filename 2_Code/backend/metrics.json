@@ -1,0 +1,69 @@
+{
+  "model": "NLLB-200-distilled-600M, fine-tuned on HornMT (Experiment B2)",
+  "dataset": {
+    "name": "HornMT (Amharic and Oromo news sentences)",
+    "pairs_after_cleaning": 2025,
+    "train": 1600,
+    "validation": 175,
+    "test": 250,
+    "license": "CC BY 4.0"
+  },
+  "training": {
+    "both_directions_in_one_model": true,
+    "training_examples": 3200,
+    "epochs_run": 6,
+    "best_epoch": 2,
+    "learning_rate": 0.0001,
+    "effective_batch_size": 8,
+    "optimizer": "Adafactor",
+    "validation_loss_before_training": 2.525,
+    "best_validation_loss": 2.074
+  },
+  "decoding": {"num_beams": 4, "max_new_tokens": 128, "repetition_penalty": "none"},
+  "results": [
+    {
+      "direction": "Amharic to Afaan Oromo",
+      "zero_shot": {"bleu": 3.81, "chrf": 42.01},
+      "fine_tuned": {"bleu": 6.73, "chrf": 47.69},
+      "chrf_gain": {"value": 5.69, "ci95": [4.60, 6.90]},
+      "bleu_gain": {"value": 2.93, "ci95": [1.77, 4.02]},
+      "verdict": "Clear improvement"
+    },
+    {
+      "direction": "Afaan Oromo to Amharic",
+      "zero_shot": {"bleu": 8.27, "chrf": 32.95},
+      "fine_tuned": {"bleu": 8.79, "chrf": 35.53},
+      "chrf_gain": {"value": 2.57, "ci95": [1.55, 3.58]},
+      "bleu_gain": {"value": 0.50, "ci95": [-0.65, 1.74]},
+      "verdict": "chrF improved; BLEU difference not clear"
+    }
+  ],
+  "result_notes": [
+    "Scores are on a 250-sentence held-out news test set that was never used for training or choosing the best epoch.",
+    "95% ranges come from bootstrap resampling of the test sentences (500 draws).",
+    "BLEU stays low for both models; chrF is the more reliable metric for these languages."
+  ],
+  "error_review": {
+    "method": "AI-assisted review (not native-speaker review). 30 random test sentences per direction were rated for meaning by an AI assistant. Reliability is lower for the Afaan Oromo output.",
+    "meaning": [
+      {"direction": "Amharic to Afaan Oromo", "good": 17, "partly_right": 12, "wrong": 1},
+      {"direction": "Afaan Oromo to Amharic", "good": 10, "partly_right": 15, "wrong": 5}
+    ],
+    "error_types": [
+      {"type": "Wrong word", "amh_to_orm": 6, "orm_to_amh": 10},
+      {"type": "Reversed or wrong meaning", "amh_to_orm": 1, "orm_to_amh": 6},
+      {"type": "Name error", "amh_to_orm": 2, "orm_to_amh": 2},
+      {"type": "Repetition", "amh_to_orm": 2, "orm_to_amh": 0},
+      {"type": "Missing part", "amh_to_orm": 1, "orm_to_amh": 1},
+      {"type": "Untranslated word", "amh_to_orm": 0, "orm_to_amh": 1},
+      {"type": "Invented detail", "amh_to_orm": 1, "orm_to_amh": 0}
+    ]
+  },
+  "limitations": [
+    "Trained on only 1,600 sentence pairs, all from news. Everyday speech, religion, law and other domains were not tested.",
+    "Outputs often sound fluent but can contain wrong words, wrong names or reversed meaning, so check names, numbers and important facts.",
+    "One of 250 test outputs mixed in letters from the wrong script, and one output repeated a word.",
+    "Some HornMT reference translations are loose paraphrases or differ from the source, so automatic scores understate quality in places.",
+    "Translation runs on CPU here and takes about 10 seconds per long sentence."
+  ]
+}

@@ -1,0 +1,4 @@
+Add these two files from Google Drive (MyDrive/AmharicOromo_MT/):
+  exp_a_test_predictions_v2.csv   (original model's translations of the 250 test sentences)
+  exp_b2_test_predictions.csv     (fine-tuned model's translations of the 250 test sentences)
+human_eval_b2_ai_rated.csv is the AI-assisted review of 60 outputs (not a native-speaker review).

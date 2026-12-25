@@ -1,0 +1,1 @@
+Put the downloaded Colab notebook here (AmharicOromo_MT.ipynb): File > Download > Download .ipynb

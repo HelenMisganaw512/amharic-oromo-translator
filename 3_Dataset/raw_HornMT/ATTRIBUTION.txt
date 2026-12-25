@@ -1,0 +1,3 @@
+HornMT: Machine Translation Benchmark Dataset for Languages in the Horn of Africa (2022).
+Zenodo record 6369442; GitHub repository asmelashteka/HornMT. Licence: CC BY 4.0.
+Only the Amharic (amh.txt) and Oromo (orm.txt) files are included here. Line n of amh.txt is the translation of line n of orm.txt.
